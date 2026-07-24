@@ -1,2 +1,30 @@
 Link: https://leetcode.com/problems/two-sum/
 
+Solution (C++)
+class Solution {
+public:
+    vector<int> twoSum(vector<int>& nums, int target) {
+        unordered_map<int, int>sum;
+        vector<int> submit;
+        for(int i = 0; i < nums.size(); i++){
+            auto it = sum.find(nums[i]);
+            if(it != sum.end() && i != sum[nums[i]]) {
+                submit.push_back(i);
+                submit.push_back(sum[nums[i]]);
+                return submit;
+            }
+            sum[target - nums[i]] = i;
+        }
+        return submit;
+    }
+};
+
+Runtime: 0 ms
+Memory: 14.91 MB
+
+Thought process: In the solution, it is guarenteed that a valid answer exists within the array of integers.
+As a result, I decided to create a hashmap to contain possible solutions to get the target number. I used the
+logic that if a number exists in the array of integers, then the counterpart to it would be that number subtracted
+from the target. Therefore, I used a loop that iterated through the array, recorded numbers in the hashmap by
+logging their counterparts as keys and indices as values, and returning the value and current key when the counterpart
+is found in the array.
