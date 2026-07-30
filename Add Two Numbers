@@ -1,0 +1,54 @@
+Problem Link: https://leetcode.com/problems/add-two-numbers/
+
+Solution (C++)
+/**
+ * Definition for singly-linked list.
+ * struct ListNode {
+ *     int val;
+ *     ListNode *next;
+ *     ListNode() : val(0), next(nullptr) {}
+ *     ListNode(int x) : val(x), next(nullptr) {}
+ *     ListNode(int x, ListNode *next) : val(x), next(next) {}
+ * };
+ */
+class Solution {
+public:
+    ListNode* addTwoNumbers(ListNode* l1, ListNode* l2) {
+        bool carry = false;
+        ListNode start;
+        ListNode* pointer = &start;
+        while(l1 != NULL || l2 != NULL) {
+            int add;
+            if(l1 == NULL) add = l2->val;
+            else if(l2 == NULL) add = l1->val;
+            else add = l1->val + l2->val;
+            if(carry) add++;
+            carry = false;
+            if(add > 9){
+                add -= 10;
+                carry = true;
+            }
+            ListNode* newNode = new ListNode(add);
+            pointer->next = newNode;
+            pointer = pointer->next;
+            if(l1 != NULL) l1 = l1->next;
+            if(l2 != NULL) l2 = l2->next;
+        }
+        if(carry) {
+            ListNode* extra = new ListNode(1);
+            pointer->next = extra;
+        }
+        return start.next;
+    }
+};
+
+Runtime: 0 ms
+Memory: 77.26 MB
+
+Thought Process: When solving this problem, I first thought of the runtime of the problem. I aknowledged that
+in order to solve this problem, I would have to  iterate through the linked lists of added numbers until I reached
+the end of both. As a result, I created a while loop that iterated through each list until they were both at their
+end. Through each loop, I recorded the sum of the two current values and returned the result in a ListNode. Through each
+iteration and at the end of the loop, I checked if the previous sum was greater than 10, indicating a need to increment the
+next sum by one. Finally, when the given linked lists were at their end and there is no carry variable, I returned the head 
+of my linked list.
